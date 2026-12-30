@@ -14,6 +14,7 @@ jobs:
           unzip -o "*.zip" -d project
           cd project
           if [ ! -f gradlew ]; then cd */; fi
+          keytool -genkeypair -v -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
           chmod +x gradlew
           ./gradlew assembleDebug
       - uses: actions/upload-artifact@v4
